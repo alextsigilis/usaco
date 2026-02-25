@@ -19,8 +19,7 @@ int cmp(const void* x, const void* y) {
 
 // Note: farmers array must be sorted by price
 int min_cost(int N, int M, Farmer* farmer) {
-    int cost = 0,
-        j = 0; 
+    int cost = 0, j = 0; 
     while(N > 0) {
         if(farmer[j].amount == 0) ++j;
         cost += farmer[j].price;
@@ -48,9 +47,7 @@ void write_output(int result) {
     fclose(fout);
 }
 
-
 int main() {
-    
     int N, M;
     Farmer farmer[5000];
     read_input(&M, &N, farmer);
