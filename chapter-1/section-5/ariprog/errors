@@ -1,0 +1,7 @@
+ariprog.cc: In function ‘int main()’:
+ariprog.cc:149:6: error: expected primary-expression before ‘/’ token
+  149 |     */
+      |      ^
+ariprog.cc:150:5: error: expected primary-expression before ‘return’
+  150 |     return 0;
+      |     ^~~~~~

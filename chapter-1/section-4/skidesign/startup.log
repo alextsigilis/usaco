@@ -1,0 +1,96 @@
+--- Startup times for process: Primary (or UI client) ---
+
+times in msec
+ clock   self+sourced   self:  sourced script
+ clock   elapsed:              other lines
+
+000.001  000.001: --- NVIM STARTING ---
+000.318  000.317: event init
+000.412  000.094: early init
+000.637  000.225: locale set
+000.687  000.051: init first window
+001.062  000.374: inits 1
+001.069  000.007: window checked
+001.072  000.003: parsing arguments
+001.537  000.040  000.040: require('vim.shared')
+001.631  000.039  000.039: require('vim.inspect')
+001.674  000.035  000.035: require('vim._options')
+001.678  000.138  000.064: require('vim._editor')
+001.679  000.200  000.022: require('vim._init_packages')
+001.680  000.408: init lua interpreter
+004.613  002.933: nvim_ui_attach
+005.076  000.463: nvim_set_client_info
+005.080  000.004: --- NVIM STARTED ---
+
+--- Startup times for process: Embedded ---
+
+times in msec
+ clock   self+sourced   self:  sourced script
+ clock   elapsed:              other lines
+
+000.000  000.000: --- NVIM STARTING ---
+000.144  000.144: event init
+000.274  000.129: early init
+000.596  000.322: locale set
+000.674  000.078: init first window
+001.148  000.473: inits 1
+001.173  000.025: window checked
+001.179  000.006: parsing arguments
+001.896  000.061  000.061: require('vim.shared')
+002.060  000.055  000.055: require('vim.inspect')
+002.125  000.054  000.054: require('vim._options')
+002.128  000.228  000.119: require('vim._editor')
+002.129  000.325  000.036: require('vim._init_packages')
+002.131  000.627: init lua interpreter
+002.260  000.129: expanding arguments
+002.304  000.044: inits 2
+002.831  000.527: init highlight
+002.835  000.004: waiting for UI
+003.054  000.220: done waiting for UI
+003.061  000.007: clear screen
+003.252  000.016  000.016: require('vim.keymap')
+004.306  000.169  000.169: sourcing nvim_exec2()
+006.629  002.201  002.201: require('vim.termcap')
+006.692  000.025  000.025: require('vim.text')
+036.302  033.238  030.826: require('vim._defaults')
+036.313  000.014: init default mappings & autocommands
+036.545  000.075  000.075: sourcing /snap/nvim/4611/usr/share/nvim/runtime/ftplugin.vim
+036.732  000.037  000.037: sourcing /snap/nvim/4611/usr/share/nvim/runtime/indent.vim
+038.724  001.286  001.286: sourcing /snap/nvim/4611/usr/share/nvim/runtime/colors/vim.lua
+039.095  001.772  000.486: sourcing /snap/nvim/4611/usr/share/nvim/runtime/colors/unokai.vim
+039.122  002.298  000.526: sourcing /home/sted/.config/nvim/init.lua
+039.131  000.408: sourcing vimrc file(s)
+039.465  000.036  000.036: sourcing nvim_exec2() called at /snap/nvim/4611/usr/share/nvim/runtime/filetype.lua:0
+039.469  000.210  000.174: sourcing /snap/nvim/4611/usr/share/nvim/runtime/filetype.lua
+039.916  000.093  000.093: sourcing /snap/nvim/4611/usr/share/nvim/runtime/syntax/synload.vim
+040.072  000.434  000.341: sourcing /snap/nvim/4611/usr/share/nvim/runtime/syntax/syntax.vim
+042.245  000.181  000.181: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/gzip.vim
+044.785  000.148  000.148: sourcing /snap/nvim/4611/usr/share/nvim/runtime/pack/dist/opt/matchit/plugin/matchit.vim
+044.883  002.455  002.307: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/matchit.vim
+045.179  000.112  000.112: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/matchparen.vim
+047.694  000.289  000.289: sourcing /snap/nvim/4611/usr/share/nvim/runtime/pack/dist/opt/netrw/plugin/netrwPlugin.vim
+047.762  002.352  002.063: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/netrwPlugin.vim
+048.041  000.122  000.122: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/rplugin.vim
+048.236  000.059  000.059: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/shada.vim
+048.415  000.019  000.019: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/spellfile.vim
+048.661  000.083  000.083: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/tarPlugin.vim
+048.802  000.019  000.019: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/tutor.vim
+049.039  000.112  000.112: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/zipPlugin.vim
+049.413  000.230  000.230: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/editorconfig.lua
+049.729  000.155  000.155: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/man.lua
+050.020  000.161  000.161: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/osc52.lua
+050.314  000.138  000.138: sourcing /snap/nvim/4611/usr/share/nvim/runtime/plugin/tohtml.lua
+050.358  004.383: loading rtp plugins
+050.780  000.422: loading packages
+051.646  000.866: loading after plugins
+051.659  000.013: inits 3
+053.438  001.778: reading ShaDa
+053.581  000.143: opening buffers
+053.623  000.041: BufEnter autocommands
+053.625  000.002: editing files in windows
+053.727  000.102: VimEnter autocommands
+053.822  000.095: UIEnter autocommands
+053.824  000.002: before starting main loop
+054.069  000.245: first screen update
+054.071  000.002: --- NVIM STARTED ---
+
