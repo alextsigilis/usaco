@@ -1,4 +1,3 @@
-
 /*
 ID: alextsi2
 TASK: pprime
@@ -14,10 +13,6 @@ LANG: C++20
 #include <stack>
 #include <vector>
 
-// Upper Bound for the prime counting function,
-// number of primes less that 1_000_000_000
-// (source: https://en.wikipedia.org/wiki/Prime-counting_function#Inequalities)
-constexpr uint64_t pfc_upbound = 31623;
 constexpr uint64_t   max_digits  = 5;
 
 constexpr std::array<char, 4> last_digits  = {'1', '3', '7', '9'};
