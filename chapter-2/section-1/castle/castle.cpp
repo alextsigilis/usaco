@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <fstream>
 #include <iostream>
+#include <iterator>
 #include <utility>
 
 /*
@@ -11,18 +12,30 @@
 
 enum Direction
 {
-    west  = 0,
-    north = 1,
-    east  = 2,
+    west  = 1,
+    north = 2,
+    east  = 4,
     south = 8
 };
+
+constexpr char
+d2s(Direction d)
+{
+    switch (d) {
+        case west : return 'W';
+        case north: return 'N';
+        case east : return 'E';
+        case south: return 'S';
+    }
+}
 
 constexpr uint16_t                   MAX_ROWS   = 50;
 constexpr uint16_t                   MAX_COLS   = 50;
 constexpr uint16_t                   MAX_SIZE   = MAX_ROWS * MAX_COLS;
 constexpr std::array<Direction, 4> DIRECTIONS = {west, north, east, south};
 
-using Array = std::array<uint16_t, MAX_SIZE>;
+using Array    = std::array<uint16_t, MAX_SIZE>;
+using Iterator = std::array<uint16_t, MAX_SIZE>::iterator;
 
 /*
  *  Dimentions & Indexes.
@@ -43,7 +56,7 @@ size (Dims d)
 uint16_t
 index (uint16_t r, uint16_t c, Dims d)
 {
-    return (r * d.rows) + c;
+    return (r * d.cols) + c;
 }
 
 uint16_t
@@ -106,20 +119,20 @@ read(Array& input)
  * Computations
  */
 
-Array::iterator
+Iterator
 stack_init(Array& stack, Dims  d)
 {
     // Pre-condition: size(d) <= MAX_SIZE.
     uint16_t i  = 0;
     uint16_t sz = size(d);
 
-    for(uint16_t i=0; i!=sz; ++i)
+    for(i=0; i!=sz; ++i)
         stack[i] = i;
     return stack.begin() + sz;
 }
 
 bool
-not_empty(Array& stack, Array::iterator sp)
+not_empty(Array& stack, Iterator sp)
 {
     // Pre-condition: sp = stack.begin() + k, for some k>=0.
     return sp != stack.begin();
@@ -140,7 +153,7 @@ has_wall(Array nums, uint16_t m, Direction d)
      * ---------------------------- 
      *      WEST  =  0 0 0 1
      *      NORTH =  0 0 1 0
-     *      NORTH =  0 1 0 0
+     *      EAST  =  0 1 0 0
      *      SOUTH =  1 0 0 0
      *
      * So if descr_num(i,j) = 1 0 1 1 and we want to check if has
@@ -153,7 +166,7 @@ has_wall(Array nums, uint16_t m, Direction d)
 
 
 void
-push_neighbors(Array::iterator& sp,
+push_neighbors(Iterator& sp,
                Array&           nums,
                Array&           rooms,
                uint16_t         m,
@@ -190,15 +203,73 @@ fill_rooms(Array& nums, Array& rooms, Dims dims)
     return n_rooms;
 }
 
+void
+compute_size(Array& rooms, Array& room_sizes, Dims d)
+{
+    // Pre-condition: room_sizes is initialized with 0s.
+    for (uint16_t m=0; m<size(d); ++m)
+    {
+        uint16_t room = rooms[m];
+        room_sizes[room] += 1;
+    }
+}
+
+struct Result
+{
+    uint16_t n_rooms;
+    uint16_t largest_room;
+    uint16_t new_largest_room;
+    uint16_t idx;
+    char     dir;
+};
+
+Result
+find_largest_room(Array&   nums,
+                  Array&   rooms,
+                  Array&   room_sizes,
+                  uint16_t n_rooms,
+                  Dims     dims)
+{
+    Direction dir       = west;
+    uint16_t  max_room2 = 0;
+    uint16_t  idx       = 0;
+
+    Iterator imax     = std::max_element(room_sizes.begin(), room_sizes.begin() + n_rooms); 
+    uint16_t max_room = std::distance(room_sizes.begin(), imax);  
+
+    for (uint16_t m=0; m < size(dims); m++)
+    {
+        if (rooms[m] != max_room)
+            continue;
+        for(auto d : DIRECTIONS)
+        {
+            uint16_t n    = neighbor(m, dims, d);
+            uint16_t room = rooms[n];
+            uint16_t rsz  = room_sizes[room];
+            if ((rsz > max_room2) && (has_wall(nums, m, d))) {
+                dir       = d;
+                max_room2 = rsz;
+                idx       = n;
+            }
+        }
+    }
+    Result r = {n_rooms, *imax, (*imax) + max_room2, idx, d2s(dir)};
+    return r;
+}
+
 int
 main()
 {
-    Array input,
-          rooms;
-    Dims d = read(input);
+    Array    input,
+             rooms      = {0},
+             room_sizes = {0};
+    Dims     d          = read(input);
+    size_t   n_rooms    = fill_rooms(input, rooms, d);
 
-    
-    std::cout << fill_rooms(input, rooms, d) << "\n";
+    compute_size(rooms, room_sizes, d);
+    Result result = find_largest_room(input, rooms, room_sizes, n_rooms, d);
+
+    std::cout << result.n_rooms << "\n" <<  result.largest_room << "\n" << result.new_largest_room << "\n";
 
     return 0;
 }
