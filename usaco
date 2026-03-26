@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="${1:-.}"
+
+selected_dir="$(
+  find "$ROOT_DIR" \( -name .git -type d -prune \) -o \( -type d -print0 \) |
+    while IFS= read -r -d '' dir; do
+      if ! find "$dir" \( -name .git -type d -prune \) -o \( -mindepth 1 -maxdepth 1 -type d -print \) | read -r _; then
+        printf '%s\n' "$dir"
+      fi
+    done |
+    sort |
+    fzf --prompt="Choose directory: "
+)"
+
+[ -n "${selected_dir:-}" ] || exit 0
+
+session_name="$(basename "$selected_dir")"
+session_name="${session_name//[^a-zA-Z0-9_-]/_}"
+
+if ! tmux has-session -t "$session_name" 2>/dev/null; then
+  tmux new-session -d -s "$session_name" -c "$selected_dir"
+fi
+
+if [ -n "${TMUX:-}" ]; then
+  tmux switch-client -t "$session_name"
+else
+  tmux attach-session -t "$session_name"
+fi
