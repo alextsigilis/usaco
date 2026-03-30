@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+  echo "Usage: $0 <name> -c <chapter> -s <section> -l <py|cpp>"
+  exit 1
+}
+
+if [[ $# -lt 1 ]]; then
+  usage
+fi
+
+name="$1"
+shift
+
+chapter=""
+section=""
+language=""
+
+while getopts ":c:s:l:" opt; do
+  case "$opt" in
+    c) chapter="$OPTARG" ;;
+    s) section="$OPTARG" ;;
+    l) language="$OPTARG" ;;
+    *) usage ;;
+  esac
+done
+
+if [[ -z "$chapter" || -z "$section" || -z "$language" ]]; then
+  usage
+fi
+
+dir="$HOME/usaco/chapter-${chapter}/section-${section}/${name}"
+
+mkdir -p "$dir"
+
+touch "$dir/$name.in" "$dir/$name.out"
+
+case "$language" in
+  py)
+    source_file="$dir/$name.py"
+    if [[ ! -f "$source_file" ]]; then
+      cat > "$source_file" <<EOF
+'''
+ID: joh
+LANG: PYTHON3
+TASK : $name
+'''
+EOF
+    fi
+    ;;
+  cpp)
+    source_file="$dir/$name.cpp"
+    if [[ ! -f "$source_file" ]]; then
+      cat > "$source_file" <<EOF
+/*
+ID: joh
+LANG: C++20
+TASK : $name
+*/
+EOF
+    fi
+    ;;
+  *)
+    echo "Invalid language: $language"
+    echo "Allowed values: py, cpp"
+    exit 1
+    ;;
+esac
