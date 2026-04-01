@@ -43,7 +43,7 @@ case "$language" in
     if [[ ! -f "$source_file" ]]; then
       cat > "$source_file" <<EOF
 '''
-ID: joh
+ID: alextsi2
 LANG: PYTHON3
 TASK : $name
 '''
@@ -55,7 +55,7 @@ EOF
     if [[ ! -f "$source_file" ]]; then
       cat > "$source_file" <<EOF
 /*
-ID: joh
+ID: alextsi2
 LANG: C++20
 TASK : $name
 */
