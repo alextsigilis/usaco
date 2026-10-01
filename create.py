@@ -3,6 +3,7 @@
 import sys
 import os
 import shutil
+import re
 
 def main():
     if len(sys.argv) != 4:
@@ -24,7 +25,8 @@ def main():
     with open(c_file_path, 'w') as c_file:
         with open('templates/c', 'r') as template_file:
             template_content = template_file.read()
-            instantiated_content = template_content.format(task=task)
+            # Replace {task} with the actual task name
+            instantiated_content = re.sub(r'\{task\}', task, template_content)
             c_file.write(instantiated_content)
     
     # Create empty .in and .out files
