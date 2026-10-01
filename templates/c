@@ -1,0 +1,17 @@
+/*
+ID: alextsi2
+LANG: C
+TASK: {task}
+*/
+
+#include <stdio.h>
+
+int main () 
+{
+    FILE *fin = fopen("{task}.in", "r");
+    FILE *fout = fopen("{task}.out", "w");
+
+    fclose(fin);
+    fclose(fout);
+    return 0;
+}
