@@ -1,0 +1,18 @@
+class State:
+    def __init__(self, N: int):
+        self.state = [True for _ in range(N)]
+
+    def __repre__(self) -> str:
+        return ''.join(map(int, self.state))
+        
+    def press(self, b: int):
+        match b:
+            case 1: pred = lambda k: True
+            case 2: pred = lambda k: k % 2 == 0
+            case 3: pred = lambda k: k % 2 == 1
+            case 4: pred = lambda k: k % 3 == 1
+            case _: raise ValueError("Unknown button")
+        for k in range(len(self.state)):
+            if pred(k):
+                self.state[k] = not self.state[k]
+        
